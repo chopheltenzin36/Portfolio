@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenzin Chophel | ICT &amp; Science Teacher, Thimphu</title>
+<meta name="description" content="Portfolio of Tenzin Chophel, ICT and Science Teacher at Pangrizampa School, Thimphu, Bhutan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --bg:#080e1c; --bg2:#0d1630; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.1);
+  --text:#e8ecf5; --muted:#97a3bd; --gold:#d4af61; --gold2:#a8843a; --teal:#4fb3a9;
+  --shadow:0 20px 50px -20px rgba(0,0,0,.6);
+  --head:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+[data-theme="light"]{
+  --bg:#f6f4ee; --bg2:#ece8dc; --card:rgba(10,25,60,.04); --line:rgba(10,25,60,.14);
+  --text:#0f1b3a; --muted:#53607d; --gold:#8a6a1f; --gold2:#6d5415; --teal:#1f7a72;
+  --shadow:0 20px 50px -25px rgba(10,25,60,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--body);transition:background .4s,color .4s;overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1100px,100% - 2.5rem);margin-inline:auto}
+section{padding:6rem 0;position:relative}
+.sec-title{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:.6rem}
+.sec-sub{color:var(--muted);max-width:60ch;margin-bottom:3rem}
+
+/* ============ NAV ============ */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));z-index:100}
+nav{position:fixed;inset:0 0 auto 0;z-index:90;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:.6rem}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--gold);border-radius:9px;color:var(--gold);font-size:.9rem}
+.links{display:flex;gap:1.6rem;align-items:center}
+.links a{font-size:.92rem;color:var(--muted);position:relative;padding:.2rem 0;transition:color .25s}
+.links a::after,.link-u::after{content:"";position:absolute;left:0;bottom:-2px;height:1.5px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.links a:hover,.links a.active{color:var(--text)}
+.links a:hover::after,.links a.active::after{transform:scaleX(1);transform-origin:left}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:.3s}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold);transform:rotate(15deg) scale(1.08)}
+#menuBtn{display:none}
+@media(max-width:820px){
+  #menuBtn{display:grid}
+  .links{position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 0;transform:translateY(-130%);transition:transform .4s}
+  .links.open{transform:none}
+  .links a{padding:.9rem 1.5rem;width:100%}
+}
+
+/* ============ HERO ============ */
+#hero{min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem;overflow:hidden;background:radial-gradient(1200px 600px at 80% -10%,var(--bg2),transparent 60%),var(--bg)}
+#fx{position:absolute;inset:0;width:100%;height:100%}
+.shape{position:absolute;border:1.5px solid color-mix(in srgb,var(--gold) 45%,transparent);will-change:transform}
+.s1{width:260px;height:260px;right:8%;top:16%;border-radius:50%}
+.s2{width:150px;height:150px;right:22%;bottom:14%;transform:rotate(30deg);border-color:color-mix(in srgb,var(--teal) 50%,transparent)}
+.s3{width:90px;height:90px;left:6%;bottom:12%;border-radius:50%;border-color:color-mix(in srgb,var(--teal) 40%,transparent)}
+.hero-in{position:relative;z-index:2}
+.hello{color:var(--gold);font-weight:500;display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;opacity:0;animation:rise .8s .1s forwards}
+.hello::before{content:"";width:38px;height:1.5px;background:var(--gold)}
+h1{font-size:clamp(2.8rem,9vw,6.4rem);font-weight:700;letter-spacing:-.04em}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) rotateX(-60deg);animation:letter .8s cubic-bezier(.2,.8,.2,1) forwards}
+.role{font-family:var(--head);font-size:clamp(1.2rem,3vw,1.9rem);color:var(--gold);margin:1rem 0 1.4rem;min-height:1.6em}
+.caret{display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+.vp{max-width:56ch;color:var(--muted);font-size:1.1rem;opacity:0;animation:rise .9s 2.6s forwards}
+.cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;opacity:0;animation:rise .9s 2.9s forwards}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1.5px solid var(--gold);transition:transform .3s,background .3s,color .3s,box-shadow .3s;cursor:pointer}
+.btn.fill{background:var(--gold);color:#0a1020}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 28px -12px var(--gold)}
+.btn.ghost:hover{background:var(--gold);color:#0a1020}
+.btn .icon{transition:transform .3s}.btn:hover .icon{transform:translateY(2px)}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-top:3rem;color:var(--muted);font-size:.92rem;opacity:0;animation:rise .9s 3.2s forwards}
+.facts span{display:flex;align-items:center;gap:.5rem}.facts .icon{color:var(--gold)}
+@keyframes letter{to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+
+/* ============ REVEAL ============ */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv.left{transform:translateX(-30px)}.rv.left.in{transform:none}
+
+/* ============ ABOUT ============ */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:start}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about p{color:var(--muted);margin-bottom:1rem}.about p strong{color:var(--text);font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;box-shadow:var(--shadow)}
+.panel h3{font-size:1.05rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}.panel h3 .icon{color:var(--gold)}
+.tags{display:flex;flex-wrap:wrap;gap:.55rem}
+.tag{padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem;background:var(--card);opacity:0;transform:translateX(-18px);transition:opacity .5s,transform .5s,border-color .25s,color .25s,background .25s;transition-delay:calc(var(--i)*60ms)}
+.in .tag{opacity:1;transform:none}
+.tag:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+
+/* ============ TIMELINE ============ */
+.tl{position:relative;padding-left:2.4rem}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:0;width:2px;background:var(--line)}
+.tl-fill{position:absolute;left:8px;top:6px;width:2px;height:0;background:linear-gradient(var(--gold),var(--gold2));box-shadow:0 0 12px var(--gold)}
+.job{position:relative;margin-bottom:2.5rem}
+.job::before{content:"";position:absolute;left:-2.4rem;top:.5rem;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:.5s}
+.job.in::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 20%,transparent)}
+.job .panel{transition:transform .35s,border-color .35s}.job .panel:hover{transform:translateX(6px);border-color:var(--gold)}
+.job h3{font-size:1.35rem}.job .org{color:var(--gold);font-weight:500}
+.date{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.88rem;margin:.4rem 0 1rem}
+.job ul{list-style:none;display:grid;gap:.6rem}
+.job li{display:flex;gap:.7rem;color:var(--muted)}.job li::before{content:"";flex:none;width:6px;height:6px;margin-top:.7em;border-radius:50%;background:var(--gold)}
+
+/* ============ FOCUS CARDS ============ */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;perspective:1000px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.7rem;transition:transform .15s ease-out,border-color .3s,box-shadow .3s;transform-style:preserve-3d;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:var(--gold);box-shadow:var(--shadow),0 0 30px -10px var(--gold)}.card:hover::before{opacity:1}
+.card>*{position:relative}
+.ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);margin-bottom:1.1rem}
+.ico .icon{width:24px;height:24px}
+.card h3{font-size:1.15rem;margin-bottom:.5rem}.card p{color:var(--muted);font-size:.94rem;margin-bottom:1rem}
+.card .tags .tag{opacity:1;transform:none;font-size:.78rem;padding:.25rem .7rem}
+
+/* ============ SKILLS ============ */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips .tag{font-size:.85rem}
+.bar{margin-bottom:1.1rem}.bar-h{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:.4rem}.bar-h span:last-child{color:var(--muted)}
+.track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.fillbar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+
+/* ============ EDUCATION ============ */
+.edu{display:grid;gap:1.4rem}
+.edu-row{display:grid;grid-template-columns:100px 1fr;gap:1.4rem;align-items:center}
+@media(max-width:560px){.edu-row{grid-template-columns:76px 1fr}}
+.ring{position:relative;width:100px;height:100px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .bgc{stroke:var(--line)}.ring .fg{stroke:var(--gold);stroke-dasharray:238.8;stroke-dashoffset:238.8;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--head);font-size:1rem}
+.edu-row h3{font-size:1.1rem}.edu-row p{color:var(--muted);font-size:.92rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;margin-top:1.4rem}
+.cert{list-style:none;display:grid;gap:.9rem}
+.cert li{display:flex;gap:.8rem;color:var(--muted);font-size:.93rem}.cert .icon{color:var(--gold);margin-top:.2rem}
+.cert strong{color:var(--text);font-weight:600;display:block}
+
+/* ============ CONTACT ============ */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.c-item{display:flex;align-items:center;gap:1rem;padding:1.3rem;border:1px solid var(--line);background:var(--card);border-radius:16px;transition:transform .3s,border-color .3s}
+.c-item .ico{margin:0;transition:.3s}
+.c-item:hover{transform:translateY(-5px);border-color:var(--gold)}.c-item:hover .ico{background:var(--gold);color:#0a1020;transform:rotate(-8deg) scale(1.08)}
+.c-item small{display:block;color:var(--muted);font-size:.8rem}.c-item span{word-break:break-all;font-weight:500}
+footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:var(--muted);font-size:.88rem}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv,.tag,h1 .ch,.hello,.vp,.cta,.facts{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ICON SPRITE (Feather/Lucide-style line icons, inline so the page works offline) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+</svg>
+
+<div id="progress"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<nav>
+  <div class="wrap">
+    <a href="#hero" class="logo" aria-label="Back to top"><b>TC</b>Tenzin Chophel</a>
+    <div class="links" id="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#focus">Focus</a>
+      <a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <button class="icon-btn" id="theme" aria-label="Toggle light and dark mode"><svg class="icon"><use href="#i-sun"/></svg></button>
+    </div>
+    <button class="icon-btn" id="menuBtn" aria-label="Open menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+</nav>
+
+<!-- ============ 1. HERO ============ -->
+<header id="hero">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="shape s1" data-speed="0.12"></div><div class="shape s2" data-speed="-0.08"></div><div class="shape s3" data-speed="0.2"></div>
+  <div class="wrap hero-in">
+    <div class="hello">Hello, I am</div>
+    <h1 id="name" aria-label="Tenzin Chophel">Tenzin Chophel</h1>
+    <div class="role"><span id="typed"></span><span class="caret"></span></div>
+    <p class="vp">Teaching programming, digital safety and AI-driven STEM learning to primary and middle school students at Pangrizampa School, Thimphu.</p>
+    <div class="cta">
+      <a href="#experience" class="btn fill">View experience <svg class="icon"><use href="#i-down"/></svg></a>
+      <a href="#contact" class="btn ghost">Get in touch <svg class="icon"><use href="#i-mail"/></svg></a>
+    </div>
+    <div class="facts">
+      <span><svg class="icon"><use href="#i-pin"/></svg>Thimphu, Bhutan</span>
+      <span><svg class="icon"><use href="#i-brief"/></svg>ICT Teacher, Pangrizampa School</span>
+      <span><svg class="icon"><use href="#i-book"/></svg>BSc Physics, Sherubtse College</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ 2. ABOUT ============ -->
+<section id="about">
+  <div class="wrap about">
+    <div class="rv">
+      <h2 class="sec-title">About</h2>
+      <p>I am an ICT teacher with experience teaching computer skills and digital technology to school students. My teaching covers <strong>programming, digital literacy, computer applications and online safety</strong>.</p>
+      <p>I prepare lesson plans, worksheets, practical activities and student assessments, and I am familiar with Scratch, Python, Microsoft Office, Canva and Google Workspace.</p>
+      <p>I hold a <strong>Bachelor of Science in Physics from Sherubtse College</strong> and I am committed to creating an engaging learning environment that helps students develop their ICT skills.</p>
+    </div>
+    <div class="panel rv" style="--d:.15s">
+      <h3><svg class="icon"><use href="#i-layers"/></svg>Key skills</h3>
+      <div class="tags" id="aboutTags"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. EXPERIENCE TIMELINE ============ -->
+<section id="experience" style="background:linear-gradient(var(--bg),var(--bg2),var(--bg))">
+  <div class="wrap">
+    <h2 class="sec-title rv">Experience</h2>
+    <p class="sec-sub rv">Classroom roles teaching ICT and Science in Thimphu.</p>
+    <div class="tl" id="tl">
+      <div class="tl-fill" id="tlFill"></div>
+      <article class="job rv left">
+        <div class="panel">
+          <h3>ICT Teacher</h3><div class="org">Pangrizampa School, Thimphu</div>
+          <div class="date"><svg class="icon"><use href="#i-cal"/></svg>January 2026 – December 2026</div>
+          <ul>
+            <li>Teach ICT to students from primary and middle grades.</li>
+            <li>Prepare lesson plans, worksheets, quizzes and practical assessments.</li>
+            <li>Teach computer fundamentals, programming, digital safety and responsible technology use.</li>
+            <li>Introduce Scratch and Python programming to students.</li>
+            <li>Use Google Classroom to share learning materials, assignments and feedback.</li>
+            <li>Guide students in using Canva, Microsoft Office and Google Workspace.</li>
+            <li>Conduct STEM and AI learning activities to develop students' creativity and problem-solving skills.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job rv left">
+        <div class="panel">
+          <h3>ICT/Science Teacher</h3><div class="org">Kelki School, Thimphu</div>
+          <div class="date"><svg class="icon"><use href="#i-cal"/></svg>March 2025 – July 2025</div>
+          <ul>
+            <li>Taught ICT and Science through classroom lessons and practical activities.</li>
+            <li>Supported students in understanding subject topics and completing learning activities.</li>
+            <li>Maintained good communication with students, parents and colleagues.</li>
+            <li>Created a supportive classroom learning environment.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. FOCUS AREAS (the CV lists no named projects, so these cards come from the experience bullets and training) ============ -->
+<section id="focus">
+  <div class="wrap">
+    <h2 class="sec-title rv">Teaching focus areas</h2>
+    <p class="sec-sub rv">The main areas of my classroom work and professional training, drawn from my CV.</p>
+    <div class="grid">
+      <article class="card rv" style="--d:0s"><div class="ico"><svg class="icon"><use href="#i-code"/></svg></div>
+        <h3>Scratch and Python programming</h3><p>Introducing programming to primary and middle grade students.</p>
+        <div class="tags"><span class="tag">Scratch</span><span class="tag">Python</span></div></article>
+      <article class="card rv" style="--d:.08s"><div class="ico"><svg class="icon"><use href="#i-cpu"/></svg></div>
+        <h3>STEM and AI learning activities</h3><p>Activities that develop students' creativity and problem-solving skills.</p>
+        <div class="tags"><span class="tag">STEM</span><span class="tag">AI</span><span class="tag">Problem-solving</span></div></article>
+      <article class="card rv" style="--d:.16s"><div class="ico"><svg class="icon"><use href="#i-shield"/></svg></div>
+        <h3>Digital safety and responsible technology use</h3><p>Teaching students computer fundamentals and how to use technology responsibly.</p>
+        <div class="tags"><span class="tag">Online safety</span><span class="tag">Digital literacy</span></div></article>
+      <article class="card rv" style="--d:.24s"><div class="ico"><svg class="icon"><use href="#i-layout"/></svg></div>
+        <h3>Google Classroom delivery</h3><p>Sharing learning materials, assignments and feedback with students.</p>
+        <div class="tags"><span class="tag">Google Classroom</span><span class="tag">Google Workspace</span></div></article>
+      <article class="card rv" style="--d:.32s"><div class="ico"><svg class="icon"><use href="#i-layers"/></svg></div>
+        <h3>Machine Learning and MLOps training</h3><p>Advanced DeepTech training with GovTech Bhutan in collaboration with Omdena, 2025.</p>
+        <div class="tags"><span class="tag">Machine Learning</span><span class="tag">MLOps</span></div></article>
+      <article class="card rv" style="--d:.4s"><div class="ico"><svg class="icon"><use href="#i-cloud"/></svg></div>
+        <h3>AWS Architecture training</h3><p>Completed with GovTech Bhutan in 2025.</p>
+        <div class="tags"><span class="tag">AWS</span><span class="tag">GovTech Bhutan</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SKILLS (the CV gives no proficiency scores, so only languages use bars, driven by the stated level) ============ -->
+<section id="skills" style="background:linear-gradient(var(--bg),var(--bg2),var(--bg))">
+  <div class="wrap">
+    <h2 class="sec-title rv">Skills</h2>
+    <p class="sec-sub rv">Technical tools and teaching strengths, grouped as listed in my CV.</p>
+    <div class="skill-grid">
+      <div class="panel rv"><h3><svg class="icon"><use href="#i-term"/></svg>Programming</h3>
+        <div class="chips"><span class="tag">Python</span><span class="tag">C</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">R</span></div></div>
+      <div class="panel rv" style="--d:.1s"><h3><svg class="icon"><use href="#i-book"/></svg>Educational tools</h3>
+        <div class="chips"><span class="tag">Scratch</span><span class="tag">Google Classroom</span><span class="tag">Google Workspace</span></div></div>
+      <div class="panel rv" style="--d:.2s"><h3><svg class="icon"><use href="#i-layout"/></svg>Design and software</h3>
+        <div class="chips"><span class="tag">Canva</span><span class="tag">Figma</span><span class="tag">Microsoft Word</span><span class="tag">Excel</span><span class="tag">PowerPoint</span><span class="tag">LaTeX</span><span class="tag">Octave</span></div></div>
+      <div class="panel rv" style="--d:.3s"><h3><svg class="icon"><use href="#i-users"/></svg>Teaching and soft skills</h3>
+        <div class="chips"><span class="tag">ICT teaching</span><span class="tag">Digital literacy</span><span class="tag">Lesson planning</span><span class="tag">Student assessment</span><span class="tag">Classroom management</span><span class="tag">Student support</span><span class="tag">Communication</span><span class="tag">Teamwork</span><span class="tag">Computer troubleshooting</span></div></div>
+      <div class="panel rv" style="--d:.4s"><h3><svg class="icon"><use href="#i-globe"/></svg>Languages</h3>
+        <div class="bar"><div class="bar-h"><span>Dzongkha</span><span>Proficient</span></div><div class="track"><div class="fillbar" data-w="100"></div></div></div>
+        <div class="bar"><div class="bar-h"><span>English</span><span>Proficient</span></div><div class="track"><div class="fillbar" data-w="100"></div></div></div>
+        <div class="bar"><div class="bar-h"><span>Sharchop</span><span>Speaking</span></div><div class="track"><div class="fillbar" data-w="60"></div></div></div>
+        <div class="bar"><div class="bar-h"><span>Nepali</span><span>Beginner</span></div><div class="track"><div class="fillbar" data-w="30"></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. EDUCATION & CERTIFICATIONS ============ -->
+<section id="education">
+  <div class="wrap">
+    <h2 class="sec-title rv">Education and certifications</h2>
+    <p class="sec-sub rv">Rings show the percentage score recorded in my CV for each qualification.</p>
+    <div class="panel edu rv">
+      <div class="edu-row"><div class="ring" data-pct="65.3"><svg viewBox="0 0 90 90"><circle class="bgc" cx="45" cy="45" r="38"/><circle class="fg" cx="45" cy="45" r="38"/></svg><b>65.3%</b></div>
+        <div><h3>Bachelor of Science in Physics</h3><p>Sherubtse College, Royal University of Bhutan · 2021–2024</p></div></div>
+      <div class="edu-row"><div class="ring" data-pct="70.25"><svg viewBox="0 0 90 90"><circle class="bgc" cx="45" cy="45" r="38"/><circle class="fg" cx="45" cy="45" r="38"/></svg><b>70.25%</b></div>
+        <div><h3>Class XII, Science (Mathematics)</h3><p>Jampeling Higher Secondary School · 2020–2021</p></div></div>
+      <div class="edu-row"><div class="ring" data-pct="72.4"><svg viewBox="0 0 90 90"><circle class="bgc" cx="45" cy="45" r="38"/><circle class="fg" cx="45" cy="45" r="38"/></svg><b>72.4%</b></div>
+        <div><h3>Class X, Computer Applications</h3><p>Thrimshing Central School · 2018</p></div></div>
+    </div>
+    <div class="two">
+      <div class="panel rv"><h3><svg class="icon"><use href="#i-award"/></svg>Professional training and certificates</h3>
+        <ul class="cert">
+          <li><svg class="icon"><use href="#i-cloud"/></svg><div><strong>AWS Architecture Training</strong>GovTech Bhutan, 2025</div></li>
+          <li><svg class="icon"><use href="#i-cpu"/></svg><div><strong>Advanced DeepTech Machine Learning and MLOps Training</strong>GovTech Bhutan in collaboration with Omdena, 2025</div></li>
+          <li><svg class="icon"><use href="#i-code"/></svg><div><strong>Python Beginner Bootcamp</strong>Udemy, 2024</div></li>
+          <li><svg class="icon"><use href="#i-globe"/></svg><div><strong>Physics Without Frontiers Workshop on Symmetries, Data Science and AI for Physicists</strong>Sherubtse College, 2024</div></li>
+          <li><svg class="icon"><use href="#i-users"/></svg><div><strong>Sherubtse Student Leadership Programme</strong>2023</div></li>
+        </ul></div>
+      <div class="panel rv" style="--d:.15s"><h3><svg class="icon"><use href="#i-users"/></svg>Awards and community service</h3>
+        <ul class="cert">
+          <li><svg class="icon"><use href="#i-award"/></svg><div><strong>Volunteerism and community service recognition</strong>Tarayana Club member, 2024</div></li>
+          <li><svg class="icon"><use href="#i-award"/></svg><div><strong>Active Member Certificate</strong>Tarayana Unit, Sherubtse College, 2023–2024</div></li>
+          <li><svg class="icon"><use href="#i-users"/></svg><div><strong>Member, Social Service Unit and Tarayana Unit</strong>Sherubtse College, 2021–2024</div></li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. CONTACT (CV lists email, phone and location only; no LinkedIn or GitHub) ============ -->
+<section id="contact" style="background:linear-gradient(var(--bg),var(--bg2))">
+  <div class="wrap">
+    <h2 class="sec-title rv">Contact</h2>
+    <p class="sec-sub rv">Open to conversations about teaching and ICT roles.</p>
+    <div class="contact">
+      <a class="c-item rv" href="mailto:chopheltenzin36@gmail.com"><div class="ico"><svg class="icon"><use href="#i-mail"/></svg></div><div><small>Email</small><span>chopheltenzin36@gmail.com</span></div></a>
+      <a class="c-item rv" style="--d:.1s" href="tel:+97517530394"><div class="ico"><svg class="icon"><use href="#i-phone"/></svg></div><div><small>Phone</small><span>+975 17530394</span></div></a>
+      <div class="c-item rv" style="--d:.2s"><div class="ico"><svg class="icon"><use href="#i-pin"/></svg></div><div><small>Location</small><span>Thimphu, Bhutan</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Tenzin Chophel</footer>
+
+<script>
+/* ============ THEME TOGGLE (saved in localStorage when available) ============ */
+(function(){
+  const root=document.documentElement, btn=document.getElementById('theme');
+  const setIcon=()=>btn.innerHTML='<svg class="icon"><use href="#i-'+(root.dataset.theme==='dark'?'sun':'moon')+'"/></svg>';
+  try{const s=localStorage.getItem('theme'); if(s) root.dataset.theme=s;}catch(e){}
+  setIcon();
+  btn.onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';setIcon();try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+})();
+
+/* ============ MOBILE MENU ============ */
+const links=document.getElementById('links');
+document.getElementById('menuBtn').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ============ HERO NAME: staggered letter reveal, then typewriter role ============ */
+(function(){
+  const h=document.getElementById('name'), text=h.textContent; h.textContent=''; let i=0;
+  text.split(' ').forEach((word,wi,arr)=>{
+    const w=document.createElement('span'); w.className='w'; w.setAttribute('aria-hidden','true');
+    [...word].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;s.style.animationDelay=(0.3+i++*0.06)+'s';w.appendChild(s);});
+    h.appendChild(w); if(wi<arr.length-1) h.appendChild(document.createTextNode(' '));
+  });
+  const role='ICT | Science Teacher', el=document.getElementById('typed'); let k=0;
+  const type=()=>{el.textContent=role.slice(0,++k); if(k<role.length) setTimeout(type,70);};
+  setTimeout(type,1500);
+})();
+
+/* ============ ABOUT TAGS (from CV key skills) ============ */
+(function(){
+  const skills=['ICT teaching and digital literacy','Scratch and Python programming','Microsoft Word, Excel and PowerPoint','Google Classroom and Google Workspace','Canva and digital content creation','HTML, CSS and JavaScript','Lesson planning and student assessment','Computer troubleshooting','Classroom management and student support','Communication and teamwork'];
+  document.getElementById('aboutTags').innerHTML=skills.map((s,i)=>'<span class="tag" style="--i:'+i+'">'+s+'</span>').join('');
+})();
+
+/* ============ SCROLL REVEAL (IntersectionObserver) ============ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; const t=e.target; t.classList.add('in');
+  t.querySelectorAll('.fillbar').forEach(b=>b.style.width=b.dataset.w+'%');
+  t.querySelectorAll('.ring').forEach(r=>r.querySelector('.fg').style.strokeDashoffset=238.8*(1-r.dataset.pct/100));
+  io.unobserve(t);
+}),{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* ============ SCROLL EFFECTS: progress bar, timeline fill, parallax, active nav ============ */
+const tl=document.getElementById('tl'), fill=document.getElementById('tlFill'), shapes=[...document.querySelectorAll('.shape')];
+const secs=[...document.querySelectorAll('section[id]')], navA=[...links.querySelectorAll('a[href^="#"]')];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onScroll(){
+  const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('progress').style.width=(y/h*100)+'%';
+  const r=tl.getBoundingClientRect(); fill.style.height=Math.max(0,Math.min(r.height-6,innerHeight*.6-r.top))+'px';
+  if(!calm) shapes.forEach(s=>s.style.transform='translateY('+(y*s.dataset.speed)+'px) rotate('+(y*.05)+'deg)');
+  let cur=''; secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4) cur=s.id;});
+  navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* ============ CARD TILT + CURSOR GLOW ============ */
+document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    const b=c.getBoundingClientRect(), x=(e.clientX-b.left)/b.width, y=(e.clientY-b.top)/b.height;
+    c.style.setProperty('--mx',x*100+'%'); c.style.setProperty('--my',y*100+'%');
+    if(!calm) c.style.transform='perspective(800px) rotateY('+((x-.5)*10)+'deg) rotateX('+((.5-y)*10)+'deg) translateY(-6px)';
+  });
+  c.addEventListener('pointerleave',()=>c.style.transform='');
+});
+
+/* ============ HERO BACKGROUND: connected-particle network ============ */
+(function(){
+  if(calm) return;
+  const cv=document.getElementById('fx'), ctx=cv.getContext('2d'); let W,H,P=[],mouse={x:-999,y:-999};
+  const col=()=>getComputedStyle(document.documentElement).getPropertyValue('--gold').trim();
+  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+    const n=Math.min(70,Math.floor(W*H/18000)); P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));}
+  addEventListener('resize',size); size();
+  cv.parentElement.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mouse.x=e.clientX-b.left;mouse.y=e.clientY-b.top;});
+  let vis=true; new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  (function draw(){
+    requestAnimationFrame(draw); if(!vis) return; ctx.clearRect(0,0,W,H); const c=col();
+    P.forEach((p,i)=>{
+      p.x+=p.vx;p.y+=p.vy; if(p.x<0||p.x>W)p.vx*=-1; if(p.y<0||p.y>H)p.vy*=-1;
+      const dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy); if(d<120){p.x+=dx/d*.8;p.y+=dy/d*.8;}
+      ctx.globalAlpha=.7;ctx.fillStyle=c;ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,6.3);ctx.fill();
+      for(let j=i+1;j<P.length;j++){const q=P[j],l=Math.hypot(p.x-q.x,p.y-q.y);
+        if(l<130){ctx.globalAlpha=(1-l/130)*.28;ctx.strokeStyle=c;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
+    });
+  })();
+})();
+</script>
+</body>
+</html>
